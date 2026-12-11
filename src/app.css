@@ -1,0 +1,256 @@
+@import 'tailwindcss';
+
+@theme {
+	--color-ink: #0a0a09;
+	--color-ink-2: #141412;
+	--color-ink-3: #1e1e1b;
+	--color-ivory: #f5f1e8;
+	--color-ivory-2: #ebe5d6;
+	--color-paper: #fbf9f4;
+	--color-gold: #c9a24b;
+	--color-gold-2: #e8d08f;
+	--color-gold-3: #8f6f2a;
+	--color-emerald: #0e3a2b;
+	--color-emerald-2: #17573f;
+	--color-emerald-3: #2f8a64;
+	--color-mute: #8d8a80;
+
+	--font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+	--font-sans: 'Manrope', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+	--gutter: clamp(1rem, 4vw, 3.5rem);
+	--fs-base: 1rem;
+	color-scheme: dark;
+}
+
+html {
+	font-size: calc(16px * var(--a11y-scale, 1));
+	-webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+	height: auto;
+}
+.lenis.lenis-smooth {
+	scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+	overflow: clip;
+}
+
+body {
+	background: var(--color-ink);
+	color: var(--color-ivory);
+	font-family: var(--font-sans);
+	line-height: 1.6;
+	overflow-x: clip;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+::selection {
+	background: var(--color-gold);
+	color: var(--color-ink);
+}
+
+/* Alto contraste (panel de accesibilidad) */
+html.hc {
+	--color-mute: #d8d4c8;
+	--color-gold: #ffd76a;
+}
+html.hc body {
+	background: #000;
+}
+
+/* Fuente para lectura fácil */
+html.dys body {
+	letter-spacing: 0.03em;
+	word-spacing: 0.12em;
+	line-height: 1.85;
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-gold);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+@layer components {
+	.wrap {
+		width: 100%;
+		max-width: 1360px;
+		margin-inline: auto;
+		padding-inline: var(--gutter);
+	}
+	.eyebrow {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
+		color: var(--color-gold);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+	.eyebrow::before {
+		content: '';
+		width: 2rem;
+		height: 1px;
+		background: currentColor;
+		opacity: 0.7;
+	}
+	.display {
+		font-family: var(--font-display);
+		font-weight: 500;
+		line-height: 0.95;
+		letter-spacing: -0.02em;
+		font-variant-numeric: lining-nums;
+	}
+	.h-xl {
+		font-size: clamp(2.9rem, 9vw, 8.5rem);
+	}
+	.h-lg {
+		font-size: clamp(2.4rem, 6vw, 5.5rem);
+	}
+	.h-md {
+		font-size: clamp(1.9rem, 4vw, 3.4rem);
+	}
+	.lead {
+		font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+		color: color-mix(in oklab, currentColor 78%, transparent);
+		max-width: 60ch;
+	}
+	.gold-text {
+		background: linear-gradient(100deg, var(--color-gold-3), var(--color-gold-2) 35%, var(--color-gold) 60%, var(--color-gold-2));
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+	.hairline {
+		height: 1px;
+		background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-gold) 60%, transparent), transparent);
+	}
+	.btn {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6rem;
+		padding: 0.95rem 1.6rem;
+		border-radius: 999px;
+		font-weight: 600;
+		font-size: 0.95rem;
+		letter-spacing: 0.01em;
+		transition:
+			background-color 0.4s var(--ease-out-expo),
+			color 0.4s var(--ease-out-expo),
+			border-color 0.4s;
+		overflow: hidden;
+		isolation: isolate;
+		white-space: nowrap;
+	}
+	.btn-gold {
+		background: linear-gradient(120deg, var(--color-gold-2), var(--color-gold) 55%, var(--color-gold-3));
+		color: var(--color-ink);
+		box-shadow: 0 10px 40px -12px color-mix(in oklab, var(--color-gold) 70%, transparent);
+	}
+	.btn-gold:hover {
+		filter: brightness(1.08);
+	}
+	.btn-ghost {
+		border: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+	}
+	.btn-ghost:hover {
+		border-color: var(--color-gold);
+		color: var(--color-gold);
+	}
+	.btn-dark {
+		background: var(--color-ink);
+		color: var(--color-ivory);
+	}
+	.btn-dark:hover {
+		background: var(--color-emerald);
+	}
+	.card {
+		border: 1px solid color-mix(in oklab, var(--color-ivory) 10%, transparent);
+		background: linear-gradient(160deg, color-mix(in oklab, var(--color-ivory) 5%, transparent), transparent 60%);
+		border-radius: 1.5rem;
+	}
+	.on-light {
+		background: var(--color-ivory);
+		color: var(--color-ink);
+		color-scheme: light;
+	}
+	.on-light .eyebrow {
+		color: var(--color-gold-3);
+	}
+	.on-light .card {
+		border-color: color-mix(in oklab, var(--color-ink) 12%, transparent);
+		background: linear-gradient(160deg, #fff, var(--color-paper));
+	}
+	.on-green {
+		background: var(--color-emerald);
+		color: var(--color-ivory);
+	}
+	.grain::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		opacity: 0.06;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+		mix-blend-mode: overlay;
+	}
+	.field {
+		width: 100%;
+		min-width: 0;
+		background: transparent;
+		border: 0;
+		border-bottom: 1px solid color-mix(in oklab, currentColor 25%, transparent);
+		padding: 0.9rem 0 0.7rem;
+		font-size: 1.05rem;
+		color: inherit;
+		transition: border-color 0.3s;
+	}
+	.field:focus {
+		outline: none;
+		border-color: var(--color-gold);
+	}
+	.field::placeholder {
+		color: color-mix(in oklab, currentColor 40%, transparent);
+	}
+	select.field option {
+		color: #111;
+	}
+}
+
+/* Las palabras divididas por SplitText no deben romper el layout */
+.split-line {
+	overflow: clip;
+	padding-bottom: 0.08em;
+	margin-bottom: -0.08em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+	animation-duration: 0.001ms !important;
+	transition-duration: 0.001ms !important;
+}

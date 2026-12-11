@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+	<defs>
+		<linearGradient id="g" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+			<stop offset="0" stop-color="#f1dc9c"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#8f6f2a"/>
+		</linearGradient>
+		<radialGradient id="r" cx="900" cy="300" r="520" gradientUnits="userSpaceOnUse">
+			<stop offset="0" stop-color="#17573f" stop-opacity=".75"/><stop offset="1" stop-color="#0a0a09" stop-opacity="0"/>
+		</radialGradient>
+	</defs>
+	<rect width="1200" height="630" fill="#0a0a09"/>
+	<rect width="1200" height="630" fill="url(#r)"/>
+	<g fill="none" stroke="url(#g)" stroke-opacity=".55">
+		<circle cx="930" cy="315" r="190" stroke-width="1.5"/>
+		<ellipse cx="930" cy="315" rx="250" ry="80" transform="rotate(-20 930 315)" stroke-width="1"/>
+		<ellipse cx="930" cy="315" rx="230" ry="60" transform="rotate(35 930 315)" stroke-width="1"/>
+	</g>
+	<text x="930" y="365" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="150" fill="url(#g)">HQ</text>
+	<text x="80" y="150" font-family="Menlo, monospace" font-size="20" letter-spacing="6" fill="#c9a24b">ABOGADO · AUTOR · MENTOR</text>
+	<text x="80" y="270" font-family="Georgia, serif" font-size="86" fill="#f5f1e8">Hugo Santos</text>
+	<text x="80" y="370" font-family="Georgia, serif" font-style="italic" font-size="86" fill="url(#g)">Quelca Quelca</text>
+	<rect x="80" y="420" width="80" height="2" fill="#c9a24b"/>
+	<text x="80" y="480" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#f5f1e8" fill-opacity=".75">Doctor en Derecho Constitucional · Fundador de Casa Legal</text>
+	<text x="80" y="520" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#f5f1e8" fill-opacity=".75">Autor del Tratado de Derecho Urbano y Saneamiento</text>
+</svg>
